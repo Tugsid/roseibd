@@ -1,0 +1,824 @@
+/* ==========================================================================
+   Dreamy Birthday Website - Design System & Styles
+   ========================================================================== */
+
+:root {
+  /* Color Palette (White-ish, Cream, & Champagne Gold) */
+  --primary-pink: #f7f5ee;      /* Elegant cream */
+  --blush-pink: #faf9f6;        /* Pearly off-white */
+  --pastel-rose: #eadecb;       /* Champagne cream */
+  --dark-rose: #d4af37;         /* Bright metallic gold for titles */
+  --rose-gold: #b3924d;         /* Rich gold for borders & signatures */
+  --paper-cream: #ffffff;       /* Pure white paper */
+  --text-dark: #4a453f;         /* Elegant warm charcoal */
+  --text-muted: #8c8275;        /* Soft warm gray */
+  --shadow-color: rgba(190, 185, 175, 0.2);
+  --white: #ffffff;
+
+  /* Typography */
+  --font-cursive: 'Great Vibes', cursive;
+  --font-handwriting: 'Dancing Script', cursive;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Montserrat', sans-serif;
+
+  /* Envelope Dimensions */
+  --envelope-w: 360px;
+  --envelope-h: 240px;
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #FAF8F2 50%, #F2EFE5 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  position: relative;
+  perspective: 1200px;
+}
+
+/* Ambient glow orb */
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, rgba(240, 230, 255, 0.1) 70%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+/* ==========================================================================
+   Background Particle Effects (Sparkles, Emojis, Petals)
+   ========================================================================== */
+
+/* Spawner Containers */
+.sparkles-container,
+.emoji-container,
+.petals-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating Emojis */
+.floating-emoji {
+  position: absolute;
+  bottom: -50px;
+  font-size: var(--size, 2rem);
+  opacity: 0;
+  animation: floatUp var(--duration, 12s) linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--max-opacity, 0.7);
+  }
+  90% {
+    opacity: var(--max-opacity, 0.7);
+  }
+  100% {
+    transform: translateY(-115vh) translateX(var(--drift, 100px)) rotate(var(--spin, 360deg));
+    opacity: 0;
+  }
+}
+
+/* Falling Cherry Blossom Petals */
+.petal {
+  position: absolute;
+  top: -20px;
+  width: var(--size, 15px);
+  height: var(--size, 15px);
+  background: linear-gradient(135deg, #ffffff, #f4f2e9);
+  border-radius: 150% 0 150% 150%;
+  opacity: 0;
+  animation: petalFall var(--duration, 8s) linear infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift, 80px)) rotate(540deg) rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+/* Glowing Sparkles */
+.sparkle {
+  position: absolute;
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  background-color: var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9), 0 0 20px 4px rgba(255, 182, 193, 0.6);
+  opacity: 0;
+  animation: sparkleTwinkle var(--duration, 4s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Birthday Particle Bursts (Click Triggered) */
+.glowing-particle {
+  position: absolute;
+  font-size: var(--size, 1.5rem);
+  pointer-events: none;
+  z-index: 100;
+  animation: particleExplode 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  text-shadow: 0 0 8px rgba(251, 111, 146, 0.6);
+}
+
+@keyframes particleExplode {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale, 1.2)) rotate(var(--rot, 45deg));
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Music Toggle Button
+   ========================================================================== */
+
+.music-toggle {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--white);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  color: var(--pastel-rose);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.music-toggle:hover {
+  transform: scale(1.1);
+  color: var(--dark-rose);
+  box-shadow: 0 10px 28px rgba(251, 111, 146, 0.35);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.music-icon-wrapper {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.music-mute-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--dark-rose);
+  transform: translateY(-50%) rotate(45deg) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.music-toggle.muted .music-mute-line {
+  transform: translateY(-50%) rotate(45deg) scaleX(1);
+}
+
+/* Visual state for playing song */
+.music-toggle.playing .music-icon {
+  animation: musicPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.music-tooltip {
+  position: absolute;
+  right: 60px;
+  background: var(--white);
+  color: var(--text-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.music-toggle:hover .music-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   3D Envelope System (Siblings inside card-wrapper)
+   ========================================================================== */
+
+.card-wrapper {
+  position: relative;
+  z-index: 10;
+  width: var(--envelope-w);
+  height: var(--envelope-h);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* Envelope Hover */
+.card-wrapper:not(.reading):hover {
+  transform: scale(1.05) translateY(-5px);
+}
+
+/* Common style for envelope flaps/back */
+.envelope-back,
+.envelope-pocket,
+.envelope-left,
+.envelope-right,
+.envelope-bottom,
+.envelope-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.8s ease, 
+              filter 0.8s ease;
+  will-change: transform, opacity, filter;
+}
+
+.envelope-back {
+  background: #ece9df; /* Warm gray-cream interior for pocket depth */
+  box-shadow: 0 15px 35px var(--shadow-color), 0 5px 15px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+}
+
+/* Inner Pocket shadow effect */
+.envelope-pocket {
+  background: radial-gradient(circle at center, transparent 30%, rgba(94, 67, 72, 0.08) 100%);
+  z-index: 1.5;
+}
+
+/* Envelope Flaps (using CSS clip-paths) */
+.envelope-left {
+  background: #fdfcf7; /* Pearly white side flap */
+  clip-path: polygon(0 0, 52% 50%, 0 100%);
+  z-index: 3;
+}
+
+.envelope-right {
+  background: #fdfcf7; /* Pearly white side flap */
+  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+  z-index: 3;
+}
+
+.envelope-bottom {
+  background: #f5f4eb; /* Creamy ivory bottom flap */
+  clip-path: polygon(0 100%, 100% 100%, 50% 48%);
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.02);
+  z-index: 3;
+}
+
+.envelope-top {
+  z-index: 4;
+  transform-origin: top;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+  backface-visibility: visible;
+}
+
+.envelope-top-inner {
+  width: 100%;
+  height: 100%;
+  background: #ffffff; /* Pure white top flap */
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  border-radius: 8px 8px 0 0;
+}
+
+/* Gold Wax Seal Stamp */
+.wax-seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle, #ffe680 0%, #d4af37 70%, #997300 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(94, 67, 72, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-wrapper:not(.open):hover .wax-seal {
+  transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.wax-seal-stamp {
+  color: var(--white);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Luxury Stationery Letter
+   ========================================================================== */
+
+.letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%) scale(0.94);
+  width: calc(var(--envelope-w) - 20px);
+  height: calc(var(--envelope-h) - 20px);
+  background-color: var(--paper-cream);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(94, 67, 72, 0.1);
+  z-index: 2;
+  overflow: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, width, height;
+}
+
+/* Decorative Floral Corner SVGs */
+.floral-corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: all 0.6s ease;
+  z-index: 3;
+}
+
+.floral-corner.top-left { top: 12px; left: 12px; }
+.floral-corner.top-right { top: 12px; right: 12px; transform: scaleX(-1); }
+.floral-corner.bottom-left { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.floral-corner.bottom-right { bottom: 12px; right: 12px; transform: scale(-1); }
+
+/* Close Letter Button (Hidden initially) */
+.close-letter-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--blush-pink);
+  color: var(--rose-gold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.close-letter-btn:hover {
+  background: var(--blush-pink);
+  color: var(--dark-rose);
+  transform: scale(1.05) rotate(90deg);
+}
+
+.close-letter-btn:active {
+  transform: scale(0.95);
+}
+
+/* Paper Sheet Layout */
+.letter-paper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px double rgba(212, 138, 150, 0.2);
+  border-radius: 2px;
+  padding: 16px;
+  overflow: hidden;
+  transition: padding 0.8s ease;
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 12px;
+  opacity: 0.9;
+  transition: margin 0.8s ease;
+}
+
+.letter-title {
+  font-family: var(--font-cursive);
+  font-size: 1.5rem;
+  color: var(--dark-rose);
+  font-weight: normal;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+  transition: font-size 0.8s ease;
+}
+
+.letter-body {
+  flex-grow: 1;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: var(--text-dark);
+  overflow-y: auto;
+  padding-right: 4px;
+  text-align: justify;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blush-pink) transparent;
+  transition: font-size 0.8s ease;
+}
+
+/* Custom Scrollbar for Letter */
+.letter-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.letter-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter-body::-webkit-scrollbar-thumb {
+  background-color: var(--blush-pink);
+  border-radius: 10px;
+}
+
+.letter-body p {
+  margin-bottom: 8px;
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-footer {
+  text-align: right;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.letter-signature {
+  font-family: var(--font-handwriting);
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--rose-gold);
+  line-height: 1.2;
+  transition: font-size 0.8s ease;
+}
+
+.decor-seal {
+  font-size: 0.8rem;
+  margin-top: 2px;
+  color: var(--dark-rose);
+  animation: cakePulse 2s infinite ease-in-out;
+}
+
+@keyframes cakePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ==========================================================================
+   Animation States triggered by JS (Sibling version)
+   ========================================================================== */
+
+/* State 1: Envelope Opened */
+.card-wrapper.open .envelope-top {
+  transform: rotateX(180deg);
+  z-index: 1; /* Moves behind the letter */
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+}
+
+.card-wrapper.open .letter {
+  transform: translate(-50%, -125%) scale(1.02);
+  z-index: 8;
+  box-shadow: 0 10px 25px rgba(94, 67, 72, 0.15);
+}
+
+.card-wrapper.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* State 2: Reading Card (Full Viewport Zoom) */
+.card-wrapper.reading {
+  /* Prevent float animation on wrapper during reading */
+  animation: none;
+  transform: translateY(0) rotate(0);
+}
+
+/* Push the envelope components down and scale them down */
+.card-wrapper.reading .envelope-back,
+.card-wrapper.reading .envelope-pocket,
+.card-wrapper.reading .envelope-left,
+.card-wrapper.reading .envelope-right,
+.card-wrapper.reading .envelope-bottom,
+.card-wrapper.reading .envelope-top {
+  transform: translateY(140px) scale(0.85);
+  opacity: 0.15; /* Elevated fade to integrate beautifully without expensive rendering filters */
+  pointer-events: none;
+}
+
+/* Letter slides to center and scales up - crystal clear text! */
+.card-wrapper.reading .letter {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: min(90vw, 620px);
+  height: min(85vh, 700px);
+  padding: 35px;
+  z-index: 100;
+  box-shadow: 0 25px 60px rgba(94, 67, 72, 0.25), 0 0 100px rgba(255, 182, 193, 0.15);
+  border-radius: 12px;
+  opacity: 1;
+  filter: none; /* Make absolutely sure no blur is inherited */
+}
+
+.card-wrapper.reading .letter-paper {
+  padding: 30px;
+  border: 1px double rgba(212, 138, 150, 0.35);
+  border-radius: 6px;
+}
+
+.card-wrapper.reading .floral-corner {
+  width: 85px;
+  height: 85px;
+}
+
+.card-wrapper.reading .floral-corner.top-left { top: 20px; left: 20px; }
+.card-wrapper.reading .floral-corner.top-right { top: 20px; right: 20px; }
+.card-wrapper.reading .floral-corner.bottom-left { bottom: 20px; left: 20px; }
+.card-wrapper.reading .floral-corner.bottom-right { bottom: 20px; right: 20px; }
+
+.card-wrapper.reading .letter-header {
+  margin-bottom: 25px;
+}
+
+.card-wrapper.reading .letter-title {
+  font-size: 2.8rem;
+}
+
+.card-wrapper.reading .letter-body {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  padding-right: 15px;
+}
+
+.card-wrapper.reading .letter-footer {
+  margin-top: 20px;
+}
+
+.card-wrapper.reading .letter-signature {
+  font-size: 1.4rem;
+}
+
+.card-wrapper.reading .decor-seal {
+  font-size: 1.3rem;
+}
+
+.card-wrapper.reading .close-letter-btn {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s;
+}
+
+/* Backdrop overlay active during reading (optimized solid tint overlay) */
+body.reading-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(250, 248, 242, 0.9); /* Creamy vanilla tint for elegant contrast without slow backdrop-filter blur */
+  z-index: 5;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================================
+   Instruction Text overlay
+   ========================================================================== */
+
+.instruction-text {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-handwriting);
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9);
+  animation: gentlePulse 2.5s ease-in-out infinite;
+  z-index: 100;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 6px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(244, 172, 183, 0.1);
+}
+
+.instruction-text.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  animation: none !important;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, 0); }
+  50% { opacity: 1; transform: translate(-50%, -5px); }
+}
+
+/* ==========================================================================
+   Responsiveness & Mobile Tweaks
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  :root {
+    --envelope-w: 290px;
+    --envelope-h: 190px;
+  }
+
+  /* Translate less upwards on mobile to prevent clipping off the top of the screen */
+  .card-wrapper.open .letter {
+    transform: translate(-50%, -108%) scale(0.98);
+  }
+
+  .card-wrapper.reading .letter {
+    width: 94vw;
+    height: 88vh;
+    padding: 20px 12px;
+    border-radius: 8px;
+  }
+
+  .card-wrapper.reading .letter-paper {
+    padding: 12px 8px;
+  }
+
+  /* Shrink floral corners so they never overlap with the text */
+  .card-wrapper.reading .floral-corner {
+    width: 42px;
+    height: 42px;
+  }
+
+  .card-wrapper.reading .floral-corner.top-left { top: 6px; left: 6px; }
+  .card-wrapper.reading .floral-corner.top-right { top: 6px; right: 6px; }
+  .card-wrapper.reading .floral-corner.bottom-left { bottom: 6px; left: 6px; }
+  .card-wrapper.reading .floral-corner.bottom-right { bottom: 6px; right: 6px; }
+
+  .card-wrapper.reading .letter-header {
+    margin-bottom: 8px;
+  }
+
+  /* Prevent text wrapping collisions with the corner ornaments */
+  .card-wrapper.reading .letter-title {
+    font-size: 1.6rem;
+    padding: 0 32px;
+  }
+
+  .card-wrapper.reading .letter-body {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    padding-right: 4px;
+  }
+
+  .card-wrapper.reading .letter-signature {
+    font-size: 1.05rem;
+  }
+
+  .instruction-text {
+    font-size: 1.05rem;
+    bottom: 20px;
+    width: 80%;
+    text-align: center;
+  }
+
+  .music-toggle {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Bulletproof scaling for ultra-small screens (e.g. iPhone SE, 320px width) */
+@media (max-width: 350px) {
+  .card-wrapper:not(.reading) {
+    transform: scale(0.82);
+    transform-origin: center;
+  }
+  
+  .card-wrapper.open:not(.reading) .letter {
+    transform: translate(-50%, -102%) scale(0.98);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .card-wrapper.reading .letter {
+    width: 85vw;
+    height: 82vh;
+    padding: 25px;
+  }
+
+  .card-wrapper.reading .letter-title {
+    font-size: 2.2rem;
+  }
+
+  .card-wrapper.reading .letter-body {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}

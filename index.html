@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Rosie! 🌸</title>
+  <!-- Google Fonts for handwriting, cursive, serif, and modern styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Floating particles containers -->
+  <div class="sparkles-container" id="sparkles"></div>
+  <div class="emoji-container" id="emojis"></div>
+  <div class="petals-container" id="petals"></div>
+
+  <!-- Subtle Ambient Glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- Music toggle button -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle Music">
+    <div class="music-icon-wrapper">
+      <svg class="music-icon" viewBox="0 0 24 24" width="24" height="24">
+        <path fill="currentColor"
+          d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-2 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+      </svg>
+      <div class="music-mute-line" id="muteLine"></div>
+    </div>
+    <span class="music-tooltip">Play Birthday Song</span>
+  </button>
+
+  <!-- Interactive Card Container -->
+  <div class="card-wrapper" id="cardWrapper">
+
+    <!-- Envelope Back (Lowest Layer) -->
+    <div class="envelope-back"></div>
+
+    <!-- Envelope Inner Pocket -->
+    <div class="envelope-pocket"></div>
+
+    <!-- Stationery Letter (Middle Layer, slides out) -->
+    <div class="letter" id="letter">
+      <!-- Decorative Floral Corner SVGs -->
+      <svg class="floral-corner top-left" viewBox="0 0 100 100">
+        <path d="M 10 10 L 80 10 M 10 10 L 10 80 M 15 15 L 60 15 M 15 15 L 15 60" stroke="var(--rose-gold)"
+          stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <path d="M 15 15 C 30 20, 20 30, 45 45 C 50 40, 40 50, 55 55 C 45 65, 65 45, 60 75" stroke="var(--rose-gold)"
+          stroke-width="1.2" fill="none" stroke-linecap="round" />
+        <circle cx="45" cy="45" r="4" fill="var(--blush-pink)" opacity="0.8" />
+        <circle cx="55" cy="55" r="3" fill="var(--pastel-rose)" />
+        <circle cx="60" cy="75" r="2" fill="var(--pastel-rose)" />
+        <path d="M 12 12 Q 25 25 35 15 T 50 35" stroke="var(--rose-gold)" stroke-width="1" fill="none" />
+      </svg>
+      <svg class="floral-corner top-right" viewBox="0 0 100 100">
+        <path d="M 10 10 L 80 10 M 10 10 L 10 80 M 15 15 L 60 15 M 15 15 L 15 60" stroke="var(--rose-gold)"
+          stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <path d="M 15 15 C 30 20, 20 30, 45 45 C 50 40, 40 50, 55 55 C 45 65, 65 45, 60 75" stroke="var(--rose-gold)"
+          stroke-width="1.2" fill="none" stroke-linecap="round" />
+        <circle cx="45" cy="45" r="4" fill="var(--blush-pink)" opacity="0.8" />
+        <circle cx="55" cy="55" r="3" fill="var(--pastel-rose)" />
+        <circle cx="60" cy="75" r="2" fill="var(--pastel-rose)" />
+        <path d="M 12 12 Q 25 25 35 15 T 50 35" stroke="var(--rose-gold)" stroke-width="1" fill="none" />
+      </svg>
+      <svg class="floral-corner bottom-left" viewBox="0 0 100 100">
+        <path d="M 10 10 L 80 10 M 10 10 L 10 80 M 15 15 L 60 15 M 15 15 L 15 60" stroke="var(--rose-gold)"
+          stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <path d="M 15 15 C 30 20, 20 30, 45 45 C 50 40, 40 50, 55 55 C 45 65, 65 45, 60 75" stroke="var(--rose-gold)"
+          stroke-width="1.2" fill="none" stroke-linecap="round" />
+        <circle cx="45" cy="45" r="4" fill="var(--blush-pink)" opacity="0.8" />
+        <circle cx="55" cy="55" r="3" fill="var(--pastel-rose)" />
+        <circle cx="60" cy="75" r="2" fill="var(--pastel-rose)" />
+        <path d="M 12 12 Q 25 25 35 15 T 50 35" stroke="var(--rose-gold)" stroke-width="1" fill="none" />
+      </svg>
+      <svg class="floral-corner bottom-right" viewBox="0 0 100 100">
+        <path d="M 10 10 L 80 10 M 10 10 L 10 80 M 15 15 L 60 15 M 15 15 L 15 60" stroke="var(--rose-gold)"
+          stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <path d="M 15 15 C 30 20, 20 30, 45 45 C 50 40, 40 50, 55 55 C 45 65, 65 45, 60 75" stroke="var(--rose-gold)"
+          stroke-width="1.2" fill="none" stroke-linecap="round" />
+        <circle cx="45" cy="45" r="4" fill="var(--blush-pink)" opacity="0.8" />
+        <circle cx="55" cy="55" r="3" fill="var(--pastel-rose)" />
+        <circle cx="60" cy="75" r="2" fill="var(--pastel-rose)" />
+        <path d="M 12 12 Q 25 25 35 15 T 50 35" stroke="var(--rose-gold)" stroke-width="1" fill="none" />
+      </svg>
+
+      <!-- Close Button (fades in when letter unfolds) -->
+      <button class="close-letter-btn" id="closeLetterBtn" aria-label="Put letter back">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path fill="currentColor"
+            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg>
+      </button>
+
+      <!-- Letter Content (Luxury Stationery Paper) -->
+      <div class="letter-paper">
+        <div class="letter-header">
+          <h1 class="letter-title">Happy Birthday, Rosie! 🎉</h1>
+        </div>
+        <div class="letter-body">
+          <p>It's hard to believe we've been friends for over a year now. I didn't expect to meet someone as fun and
+            talkative as you. Though you're two years younger than the rest of us, you've always fit in perfectly, and I
+            think that's one of the things that makes you special.</p>
+
+          <p>You're the kind of person who can make any conversation more entertaining and any gathering more lively.
+            Whether we're talking about something important or something completely random.</p>
+
+          <p>I'm really glad I got the chance to become your friend. Thank you for all the laughs, conversations, and
+            memories we've shared so far. I hope this birthday brings you lots of happiness, good memories, and all the
+            best things you love.</p>
+        </div>
+        <div class="letter-footer">
+          <p class="letter-signature">Have an amazing birthday, Rosie. From Tugsu</p>
+          <div class="decor-seal">🎂</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Envelope Flaps (Front Cover, z-index 3) -->
+    <div class="envelope-left"></div>
+    <div class="envelope-right"></div>
+    <div class="envelope-bottom"></div>
+
+    <!-- Envelope Top Flap (Opens upwards, z-index 4) -->
+    <div class="envelope-top" id="envelopeTop">
+      <div class="envelope-top-inner"></div>
+      <!-- Realistic Wax Seal Stamp -->
+      <div class="wax-seal" id="waxSeal">
+        <div class="wax-seal-stamp">★</div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- Instruction text overlay at the bottom -->
+  <div class="instruction-text" id="instructionText">
+    Open the envelope to read your letter
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
